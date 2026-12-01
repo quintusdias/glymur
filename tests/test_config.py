@@ -183,6 +183,32 @@ class TestSuite(TestCommon):
             actual = glymur.config.get_configdir()
         self.assertEqual(actual, expected_path / "glymur")
 
+    @unittest.skipIf(platform.system() == "Windows", "nonsensical on windows")
+    @patch("glymur.config.platform.system")
+    def test_config_dir_on_windows_with_localappdata(
+        self,
+        mock_platform_system
+    ):
+        """
+        SCENARIO:  the XDG_CONFIG_HOME environment variable is not present, the
+        os.name *IS* 'nt'.  Don't bother running on windows because that's what
+        we are trying to test from other platforms.  The LOCALAPPDATA
+        environment variable is set.
+
+        EXPECTED RESULT:  the path to the configuration directory should be
+        the value of LOCALAPPDATA / glymur
+        """
+        self.config_root = self.test_dir_path / "config"
+        self.config_root.mkdir()
+
+        mock_platform_system.return_value = "Windows"
+
+        new = {"LOCALAPPDATA": str(self.config_root)}
+        with patch.dict("os.environ", new):
+            actual = glymur.config.get_configdir()
+
+        self.assertEqual(actual, self.config_root / "glymur")
+
 
 class TestSuiteOptions(unittest.TestCase):
 
@@ -271,6 +297,7 @@ class TestSuiteConfigFile(TestCommon):
 
         EXPECTED RESULT:  Just don't error out.
         """
+
         with self.config_file.open("wt") as f:
             f.write("[testing]\n")
             f.write("opj_data_root: blah\n")

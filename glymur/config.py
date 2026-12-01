@@ -152,5 +152,8 @@ def get_configdir():
         # necessarily want that.
         return pathlib.Path(os.environ["HOME"]) / ".config" / "glymur"
 
+    if "LOCALAPPDATA" in os.environ:
+        return pathlib.Path(os.environ["LOCALAPPDATA"]) / "glymur"
+
     # Last stand.  Should handle windows... others?
     return pathlib.Path.home() / "glymur"
