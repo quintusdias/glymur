@@ -2,7 +2,7 @@
 
 http://glymur.readthedocs.org
 
-Copyright 2013 John Evans
+Copyright 2013-2026 John Evans
 
 License:  MIT
 """
@@ -20,7 +20,7 @@ from .lib import _tiff as tiff
 
 # Do not change the format of this next line!  Doing so risks breaking
 # setup.py
-version = "0.14.8"
+version = "0.15.0"
 
 version_tuple = parse(version).release
 
