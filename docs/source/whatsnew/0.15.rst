@@ -1,0 +1,9 @@
+######################
+Changes in glymur 0.15
+######################
+
+*****************
+Changes in 0.15.0
+*****************
+
+    * Change preferred config file location on windows.
