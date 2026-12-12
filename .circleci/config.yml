@@ -12,6 +12,7 @@ workflows:
       - ci-314-no-gdal
       - ci-314-no-opj
       - ci-314
+      - ci-315
 
 test-template: &test-template
   docker:
@@ -66,4 +67,7 @@ jobs:
     <<: *test-template
 
   ci-314:
+    <<: *test-template
+
+  ci-315:
     <<: *test-template
